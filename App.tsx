@@ -1,11 +1,13 @@
+
 import React, { useState, useEffect } from 'react';
 import { Hero } from './components/Hero';
 import { Questionnaire } from './components/Questionnaire';
 import { Dashboard } from './components/Dashboard';
 import { ChatBot } from './components/ChatBot';
 import { AuthModal } from './components/AuthModal';
-import { BusinessProfile, ActionCardData, User } from './types';
-import { generateActionPlan } from './services/geminiService';
+import { AccessibilityToggle } from './components/AccessibilityToggle';
+import { BusinessProfile, ActionCardData, User, AccessibilitySettings } from './types';
+import { generateActionPlan, stopSpeech } from './services/geminiService';
 import { authService } from './services/authService';
 
 const App: React.FC = () => {
@@ -14,16 +16,19 @@ const App: React.FC = () => {
   const [actionCards, setActionCards] = useState<ActionCardData[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   
-  // Auth State
+  // Auth & Accessibility State
   const [user, setUser] = useState<User | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [accessibility, setAccessibility] = useState<AccessibilitySettings>({
+    voiceAssistance: false,
+    highContrast: false
+  });
 
   // Initialize User
   useEffect(() => {
     const currentUser = authService.getCurrentUser();
     if (currentUser) {
       setUser(currentUser);
-      // Automatically load data if logged in
       loadUserData(currentUser.id);
     }
   }, []);
@@ -33,8 +38,6 @@ const App: React.FC = () => {
       if (data) {
           setProfile(data.profile);
           setActionCards(data.cards);
-          // If we are on hero, maybe suggest going to dashboard? 
-          // For now, we wait for user to click Dashboard or rely on view logic.
       }
   };
 
@@ -45,13 +48,11 @@ const App: React.FC = () => {
   const handleFormSubmit = async (data: BusinessProfile) => {
     setProfile(data);
     setIsLoading(true);
-    // Simulate API call with Gemini
     const cards = await generateActionPlan(data);
     setActionCards(cards);
     setIsLoading(false);
     setView('dashboard');
 
-    // Auto-save if logged in
     if (user) {
         authService.saveUserData(user.id, data, cards);
     }
@@ -61,9 +62,6 @@ const App: React.FC = () => {
       setUser(loggedInUser);
       setIsAuthModalOpen(false);
 
-      // Conflict Resolution Logic:
-      // If we have current session data (profile exists), we save it to the account (overwriting).
-      // If we don't have current session data, we load from account.
       if (profile && actionCards.length > 0) {
           await authService.saveUserData(loggedInUser.id, profile, actionCards);
       } else {
@@ -85,7 +83,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className={`min-h-screen bg-white ${accessibility.highContrast ? 'contrast-125' : ''}`}>
       <AuthModal 
         isOpen={isAuthModalOpen} 
         onClose={() => setIsAuthModalOpen(false)} 
@@ -100,10 +98,25 @@ const App: React.FC = () => {
                <svg className="h-6 w-6 text-teal-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
                </svg>
-              <span className="font-bold text-xl text-teal-700 tracking-tight">EcoPulse</span>
+              <span className="font-bold text-xl text-teal-700 tracking-tight">YOM</span>
             </div>
             
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden md:flex items-center space-x-6">
+                <AccessibilityToggle settings={accessibility} onChange={setAccessibility} />
+                
+                {/* Global Audio Indicator */}
+                <button 
+                  onClick={() => stopSpeech()}
+                  className="flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-100 text-[10px] font-bold uppercase hover:bg-emerald-100 transition-colors"
+                >
+                   <span className="flex gap-0.5">
+                      <span className="w-0.5 h-2.5 bg-emerald-500 animate-pulse"></span>
+                      <span className="w-0.5 h-2.5 bg-emerald-500 animate-pulse delay-75"></span>
+                      <span className="w-0.5 h-2.5 bg-emerald-500 animate-pulse delay-150"></span>
+                   </span>
+                   Stop Audio
+                </button>
+
                 <button onClick={() => setView('hero')} className="text-sm font-medium text-gray-500 hover:text-teal-600 transition-colors">Home</button>
                 {profile && <button onClick={() => setView('dashboard')} className="text-sm font-medium text-gray-500 hover:text-teal-600 transition-colors">Dashboard</button>}
                 
@@ -136,7 +149,11 @@ const App: React.FC = () => {
         
         {view === 'questionnaire' && (
           <div className="min-h-[calc(100vh-80px)] py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
-            <Questionnaire onSubmit={handleFormSubmit} isLoading={isLoading} />
+            <Questionnaire 
+                onSubmit={handleFormSubmit} 
+                isLoading={isLoading} 
+                accessibility={accessibility} 
+            />
           </div>
         )}
 
@@ -147,6 +164,7 @@ const App: React.FC = () => {
                 cards={actionCards} 
                 user={user}
                 onSignupClick={() => setIsAuthModalOpen(true)}
+                accessibility={accessibility}
             />
           </div>
         )}
@@ -156,13 +174,13 @@ const App: React.FC = () => {
       {view === 'hero' && (
         <footer className="bg-white border-t border-gray-100 py-12">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                 <p className="text-gray-400 text-sm">&copy; 2024 EcoPulse Inc. All rights reserved.</p>
+                 <p className="text-gray-400 text-sm">&copy; 2026 YOM Inc. All rights reserved.</p>
             </div>
         </footer>
       )}
 
       {/* Floating Chat */}
-      {view === 'dashboard' && <ChatBot />}
+      {view !== 'hero' && <ChatBot />}
     </div>
   );
 };

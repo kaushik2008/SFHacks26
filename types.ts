@@ -1,3 +1,4 @@
+
 export interface BusinessProfile {
   businessName: string;
   industry: string;
@@ -14,12 +15,17 @@ export interface BusinessProfile {
   description?: string;
 }
 
+export interface AccessibilitySettings {
+  voiceAssistance: boolean;
+  highContrast: boolean;
+}
+
 export interface Incentive {
   programName: string;
   amount: string;
   description: string;
   type: 'tax_credit' | 'rebate' | 'grant';
-  status?: 'Applied' | 'In Progress' | 'To Do' | 'Approved'; // Added status for dashboard list
+  status?: 'Applied' | 'In Progress' | 'To Do' | 'Approved';
 }
 
 export interface Financials {
@@ -44,6 +50,9 @@ export interface Vendor {
     location: string;
     rating: number;
     description?: string;
+    yelpUrl?: string;
+    websiteUrl?: string;
+    phoneNumber?: string;
 }
 
 export interface ActionCardData {
@@ -55,10 +64,14 @@ export interface ActionCardData {
   environmentalImpact: {
     carbonReduction: string;
     detail: string;
+    co2TonsMonth?: number;
+    co2TonsYear?: number;
+    co2RateLbsMwh?: number;
+    estimatedMonthlyKwhSavings?: number;
   };
   financing: FinancingDetail;
   incentives: Incentive[];
-  vendors?: Vendor[]; // Added vendors
+  vendors?: Vendor[];
 }
 
 export interface ChatMessage {
@@ -78,7 +91,7 @@ export interface ApplicationField {
 
 export interface ApplicationFormData {
     programName: string;
-    agencyName: string; // e.g., IRS, PG&E
+    agencyName: string;
     fields: ApplicationField[];
 }
 

@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { authService } from '../services/authService';
 import { User } from '../types';
@@ -51,7 +52,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
                                 {isLogin ? 'Welcome Back' : 'Create an Account'}
                             </h3>
                             <p className="text-sm text-gray-500 mt-1">
-                                {isLogin ? 'Sign in to access your saved dashboard' : 'Join EcoPulse to track your savings'}
+                                {isLogin ? 'Sign in to access your saved dashboard' : 'Join YOM to track your savings'}
                             </p>
                         </div>
 

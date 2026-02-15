@@ -1,6 +1,7 @@
+
 import React, { useState } from 'react';
 import { ActionCard } from './ActionCard';
-import { ActionCardData, BusinessProfile, ApplicationFormData, User } from '../types';
+import { ActionCardData, BusinessProfile, ApplicationFormData, User, AccessibilitySettings } from '../types';
 import { generateIncentiveApplication } from '../services/geminiService';
 import { ApplicationModal } from './ApplicationModal';
 
@@ -9,20 +10,26 @@ interface DashboardProps {
   cards: ActionCardData[];
   user: User | null;
   onSignupClick: () => void;
+  accessibility: AccessibilitySettings;
 }
 
-export const Dashboard: React.FC<DashboardProps> = ({ profile, cards, user, onSignupClick }) => {
+export const Dashboard: React.FC<DashboardProps> = ({ profile, cards, user, onSignupClick, accessibility }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [applicationData, setApplicationData] = useState<ApplicationFormData | null>(null);
   const [loadingAutofillId, setLoadingAutofillId] = useState<string | null>(null);
 
-  const totalAnnualSavings = cards.reduce((acc, card) => {
-    const amount = parseInt(card.financials.annualSavings.replace(/[^0-9]/g, '')) || 0;
+  const totalAnnualSavings = (cards || []).reduce((acc, card) => {
+    const annualSavingsStr = card.financials?.annualSavings || '0';
+    const amount = parseInt(annualSavingsStr.replace(/[^0-9]/g, '')) || 0;
     return acc + amount;
   }, 0);
 
-  const totalIncentives = cards.reduce((acc, card) => {
-      return acc + card.incentives.reduce((sum, inc) => sum + (parseInt(inc.amount.replace(/[^0-9]/g, '')) || 0), 0);
+  const totalIncentives = (cards || []).reduce((acc, card) => {
+      const incentives = card.incentives || [];
+      return acc + incentives.reduce((sum, inc) => {
+          const amountStr = inc.amount || '0';
+          return sum + (parseInt(amountStr.replace(/[^0-9]/g, '')) || 0);
+      }, 0);
   }, 0);
 
   const handleAutofill = async (incentiveName: string) => {
@@ -43,8 +50,15 @@ export const Dashboard: React.FC<DashboardProps> = ({ profile, cards, user, onSi
       }
   };
 
+  const getCreditTier = (score: number) => {
+      if (score >= 720) return 'Super Prime';
+      if (score >= 680) return 'Prime';
+      if (score >= 620) return 'Near Prime';
+      return 'Subprime';
+  };
+
   return (
-    <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-8 animate-fade-in-up">
+    <div className="max-w-7xl auto py-8 px-4 sm:px-6 lg:px-8 space-y-8 animate-fade-in-up">
       <ApplicationModal 
         isOpen={isModalOpen} 
         onClose={() => setIsModalOpen(false)} 
@@ -103,7 +117,9 @@ export const Dashboard: React.FC<DashboardProps> = ({ profile, cards, user, onSi
               </div>
               <div>
                   <div className="text-xs text-gray-500 uppercase tracking-wide">CO₂ Reduced</div>
-                  <div className="text-2xl font-bold text-slate-900">-6.5 t/mo</div>
+                  <div className="text-2xl font-bold text-slate-900">
+                      {cards.length > 0 ? `-${(totalAnnualSavings / 1000).toFixed(1)} t/yr` : '0 t/yr'}
+                  </div>
               </div>
           </div>
           <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm flex items-start">
@@ -135,21 +151,27 @@ export const Dashboard: React.FC<DashboardProps> = ({ profile, cards, user, onSi
                    <h3 className="text-lg font-bold text-slate-900">Saved Action Cards</h3>
                </div>
                
-               {cards.map(card => (
-                   <ActionCard 
-                        key={card.id} 
-                        data={card} 
-                        location={profile.zipCode} 
-                        recipient="" 
-                        creditTier=""
-                        onAutofill={handleAutofill}
-                        isLoadingAutofill={loadingAutofillId}
-                   />
-               ))}
-               
-               <button className="w-full py-4 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-500 hover:bg-gray-50 transition-colors">
-                   View All Recommendations →
-               </button>
+               {(cards || []).length > 0 ? (
+                   cards.map(card => {
+                       const tier = getCreditTier(profile.creditScore);
+                       return (
+                           <ActionCard 
+                                key={card.id} 
+                                data={card} 
+                                location={profile.zipCode} 
+                                recipient={`${profile.industry} (${profile.state})`} 
+                                creditTier={`${tier} (${profile.creditScore})`}
+                                onAutofill={handleAutofill}
+                                isLoadingAutofill={loadingAutofillId}
+                                accessibility={accessibility}
+                           />
+                       );
+                   })
+               ) : (
+                   <div className="bg-white p-12 text-center rounded-xl border border-dashed border-gray-200">
+                       <p className="text-gray-400">No action items generated yet.</p>
+                   </div>
+               )}
           </div>
 
           {/* Incentive Sidebar */}

@@ -10,7 +10,7 @@ export const Hero: React.FC<HeroProps> = ({ onGetStarted }) => {
       {/* Hero Section */}
       <div className="max-w-7xl mx-auto pt-20 pb-24 px-4 sm:px-6 lg:px-8 text-center">
         <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-teal-100 bg-teal-50 text-teal-700 text-xs font-semibold mb-8 shadow-sm">
-           <svg className="w-3 h-3 mr-2 text-teal-500" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z" /></svg>
+           <svg className="w-3 h-3 mr-2 text-teal-500" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z" /></svg>
            Sustainability meets profitability
         </div>
         
@@ -20,7 +20,7 @@ export const Hero: React.FC<HeroProps> = ({ onGetStarted }) => {
         </h1>
         
         <p className="text-lg text-gray-500 max-w-2xl mx-auto mb-10 leading-relaxed">
-           EcoPulse helps small and mid-sized businesses discover government incentives, identify energy waste, and get actionable upgrade recommendations — paired with verified vendors.
+           YOM helps small and mid-sized businesses discover government incentives, identify energy waste, and get actionable upgrade recommendations — paired with verified vendors.
         </p>
         
         <div className="flex flex-col sm:flex-row justify-center gap-4">
@@ -85,38 +85,6 @@ export const Hero: React.FC<HeroProps> = ({ onGetStarted }) => {
           </div>
       </div>
 
-      {/* Testimonials */}
-      <div className="bg-slate-50 py-24">
-         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-slate-900 text-center mb-2">Trusted by Business Owners</h2>
-            <p className="text-gray-500 text-center mb-16">Real results from real businesses</p>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {[
-                    { quote: "\"EcoPulse found us $22,000 in incentives we didn't know existed. Our solar install was cash-flow positive from day one.\"", name: "Maria Chen", role: "Owner, Golden Gate Bakery", initial: "M", color: "bg-teal-100 text-teal-700" },
-                    { quote: "\"The LED retrofit recommendation alone cut our monthly bill by $800. The whole process took 10 minutes.\"", name: "James Rodriguez", role: "Manager, FreshMart Grocery", initial: "J", color: "bg-blue-100 text-blue-700" },
-                    { quote: "\"I never thought sustainability could be so profitable. EcoPulse made it simple to understand the financial impact.\"", name: "Sarah Kim", role: "Owner, Bloom Boutique", initial: "S", color: "bg-purple-100 text-purple-700" }
-                ].map((item, idx) => (
-                    <div key={idx} className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-                        <div className="flex text-yellow-400 mb-4 text-sm">
-                             {"★★★★★"}
-                        </div>
-                        <p className="text-slate-600 text-sm italic mb-6 leading-relaxed">{item.quote}</p>
-                        <div className="flex items-center">
-                            <div className={`w-10 h-10 rounded-full ${item.color} flex items-center justify-center font-bold text-sm mr-3`}>
-                                {item.initial}
-                            </div>
-                            <div>
-                                <div className="text-sm font-bold text-slate-900">{item.name}</div>
-                                <div className="text-xs text-gray-500">{item.role}</div>
-                            </div>
-                        </div>
-                    </div>
-                ))}
-            </div>
-         </div>
-      </div>
-
       {/* Footer CTA */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="bg-gradient-to-br from-teal-500 to-teal-400 rounded-2xl p-12 text-center text-white relative overflow-hidden">
@@ -125,7 +93,7 @@ export const Hero: React.FC<HeroProps> = ({ onGetStarted }) => {
                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
                    </div>
                    <h2 className="text-3xl font-bold mb-4">Ready to Turn Sustainability Into Profit?</h2>
-                   <p className="text-teal-50 mb-8">Join hundreds of businesses already saving thousands with EcoPulse. Your free assessment takes less than 5 minutes.</p>
+                   <p className="text-teal-50 mb-8">Join hundreds of businesses already saving thousands with YOM. Your free assessment takes less than 5 minutes.</p>
                    <button 
                      onClick={onGetStarted}
                      className="bg-white text-teal-700 px-6 py-3 rounded font-bold text-sm hover:bg-teal-50 transition-colors inline-flex items-center"

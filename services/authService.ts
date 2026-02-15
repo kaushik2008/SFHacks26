@@ -1,8 +1,9 @@
+
 import { User, BusinessProfile, ActionCardData } from '../types';
 
-const USERS_KEY = 'ecopulse_users';
-const CURRENT_USER_KEY = 'ecopulse_current_user';
-const DATA_PREFIX = 'ecopulse_data_';
+const USERS_KEY = 'yom_users';
+const CURRENT_USER_KEY = 'yom_current_user';
+const DATA_PREFIX = 'yom_data_';
 
 // Helper to simulate network delay
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
